@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FinReq Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css?v=redesign-v2">
+  </head>
+  <body>
+
+    <!-- ── TOP BAR ─────────────────────────────────────────────────────── -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">F</div>
+          <div class="brand-text">
+            <span class="brand-name">FinReq Studio</span>
+            <span class="brand-tagline">RBI-scoped requirements engineering</span>
+          </div>
+        </div>
+
+        <!-- Step progress indicator -->
+        <nav class="step-nav" aria-label="Workflow steps">
+          <ol class="steps-list">
+            <li class="step active" data-step="1">
+              <span class="step-num">1</span>
+              <span class="step-label">Interview</span>
+            </li>
+            <li class="step-sep" aria-hidden="true"></li>
+            <li class="step" data-step="2">
+              <span class="step-num">2</span>
+              <span class="step-label">Sources</span>
+            </li>
+            <li class="step-sep" aria-hidden="true"></li>
+            <li class="step" data-step="3">
+              <span class="step-num">3</span>
+              <span class="step-label">Requirements</span>
+            </li>
+            <li class="step-sep" aria-hidden="true"></li>
+            <li class="step" data-step="4">
+              <span class="step-num">4</span>
+              <span class="step-label">SDLC</span>
+            </li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ── MAIN CONTENT ───────────────────────────────────────────────── -->
+    <main>
+
+      <!-- STEP 1: Intake + Interview -->
+      <section class="workspace card" aria-labelledby="workspace-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Step 1 · Project intake</p>
+            <h1 id="workspace-title">Create project requirements</h1>
+            <p class="page-intro">Describe your project to generate clear, evidence-based requirements.</p>
+          </div>
+        </div>
+
+        <!-- Intake form -->
+        <form id="interviewStartForm" class="intake">
+          <div class="starter-grid">
+            <label class="field-group">
+              <span class="field-label-text">Financial functionality</span>
+              <input id="functionality" placeholder="e.g. Digital customer onboarding and KYC" required minlength="3">
+            </label>
+            <label class="field-group">
+              <span class="field-label-text">Business objective</span>
+              <textarea id="businessObjective" placeholder="What problem should this solve, and why does it matter?" required></textarea>
+            </label>
+            <label class="field-group">
+              <span class="field-label-text">Users and roles</span>
+              <textarea id="usersRoles" placeholder="Who uses it, and what must each role be able to do?" required></textarea>
+            </label>
+          </div>
+
+          <!-- Upload dropzone -->
+          <div class="upload-zone" id="uploadZone">
+            <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 16 12 12 8 16"></polyline>
+              <line x1="12" y1="12" x2="12" y2="21"></line>
+              <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path>
+            </svg>
+            <p class="upload-title">Supporting documents <span class="upload-optional">(optional)</span></p>
+            <p class="upload-hint">Drop files here or <span class="upload-browse">click to browse</span></p>
+            <p class="upload-formats">Supported: .txt · .md · .csv · .pdf · .docx</p>
+            <input id="files" type="file" accept=".txt,.md,.csv,.pdf,.docx" multiple class="upload-input" aria-label="Upload supporting documents">
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
+            Start interview
+          </button>
+        </form>
+
+        <!-- Interview session -->
+        <section id="interviewSession" class="interview-session is-hidden" aria-live="polite">
+          <div class="interview-meta">
+            <span id="questionProgress" class="state"></span>
+            <span id="answerCount" class="muted"></span>
+          </div>
+
+          <!-- Animated progress bar -->
+          <div class="interview-progress-bar" aria-hidden="true">
+            <div class="interview-progress-fill" id="interviewProgressFill"></div>
+          </div>
+
+          <div class="interview-card">
+            <p id="questionTopic" class="eyebrow"></p>
+            <h2 id="interviewQuestion"></h2>
+            <textarea
+              id="interviewAnswer"
+              placeholder="Write the information you know. Specific rules, limits, conditions, and outcomes are especially useful."
+            ></textarea>
+            <div class="interview-actions">
+              <button id="continueInterview" type="button" class="btn-primary">Save and continue</button>
+              <button id="skipInterviewQuestion" class="quiet-button" type="button">Skip for now</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Interview complete -->
+        <section id="interviewComplete" class="interview-complete is-hidden">
+          <div class="complete-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/></svg>
+          </div>
+          <div class="complete-text">
+            <p class="eyebrow">Interview complete</p>
+            <h2>Turn the conversation into evidence-grounded requirements</h2>
+            <p id="interviewSummary" class="muted"></p>
+          </div>
+          <button id="createProject" type="button" class="btn-primary">
+            Create project
+          </button>
+        </section>
+      </section>
+
+      <!-- STEP 2: Documents / Sources -->
+      <section id="documentsPanel" class="panel card is-hidden" aria-labelledby="documents-title">
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow">Step 2 · Sources</p>
+            <h2 id="documents-title">Project documents</h2>
+          </div>
+          <button id="generateButton" type="button" class="btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z"/></svg>
+            Generate requirements
+          </button>
+        </div>
+        <div id="documentList" class="document-list"></div>
+      </section>
+
+      <!-- STEP 3: Requirements -->
+      <section id="requirementsPanel" class="panel card is-hidden" aria-labelledby="requirements-title">
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow">Step 3 · Agent 1 · Human review required</p>
+            <h2 id="requirements-title">Generated requirements</h2>
+          </div>
+          <span id="requirementCount" class="count"></span>
+        </div>
+        <div id="requirementsList" class="requirements-list"></div>
+      </section>
+
+      <!-- Quality panel -->
+      <section id="qualityPanel" class="panel card is-hidden" aria-labelledby="quality-title">
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow">Quality analysis</p>
+            <h2 id="quality-title">Review queue</h2>
+          </div>
+          <span id="issueCount" class="count"></span>
+        </div>
+        <div id="issuesList" class="issues-list"></div>
+      </section>
+
+      <!-- STEP 4: SDLC -->
+      <section id="sdlcPanel" class="panel card is-hidden" aria-labelledby="sdlc-title">
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow">Step 4 · Agent 2 · Governance advisory</p>
+            <h2 id="sdlc-title">SDLC analysis</h2>
+          </div>
+          <button id="sdlcButton" type="button" class="btn-primary">Run governance &amp; SDLC analysis</button>
+        </div>
+        <div id="sdlcResult"></div>
+      </section>
+
+    </main>
+
+    <!-- Toast notification -->
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script src="/static/app.js?v=redesign-v2"></script>
+  </body>
+</html>
